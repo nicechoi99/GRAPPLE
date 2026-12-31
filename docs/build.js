@@ -2,8 +2,8 @@
 // 화면의 상태는 누른 차례 (acts) 하나로 정해진다. 되돌리기 = 앞쪽 차례만 다시 밟기
 const $ = (q) => document.querySelector(q);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
-let en = false;
-try { en = localStorage.getItem("lang") === "en"; } catch { /* 저장이 막힌 창 */ }
+let en = !/^ko/i.test(navigator.language);                  // 한국어 브라우저가 아니면 영어로 연다
+try { const l = localStorage.getItem("lang"); if (l) en = l === "en"; } catch { /* 저장이 막힌 창 */ }
 const T = (k, e) => en ? e : k;
 const lab = (n) => (n.type === "ModelEquation" ? (en && n.label_en || n.label).split(" = ").slice(0, 2).join(" = ") : (en && n.label_en) || n.label.replace("글리콜리시스", "글리콜분해").replace("둘째로 되돌리는", "둘째").replace("되돌리는 ", "재순환 ")).replace(/\d+\.\d{2,}(?= %)/g, (x) => +(+x).toFixed(1));
 const { FACET, facetName, KEY, UNIT, pc, SRC } = D;      // 자료마다 다른 것은 plastic.js, co2.js 에 있다
@@ -210,7 +210,7 @@ function pick() {
     return `<div class="slot ${done ? "done" : ""}"><button type="button" data-slot="${x.key}" aria-expanded="${open === x.key}"><i class="dot"></i><b>${KEY(x.key)}</b><span class="v">${typeof v === "object" ? D.main(v) : show(x.key, done ? v : x.value)}</span><small class="${warn ? "warn" : ""}">${esc(why)}</small></button>${opt}</div>`;
   };
   const first = (x) => x.value === null || D.first.includes(x.key), rest = S.B.slots.filter((x) => !first(x)), gap = S.B.slots.some((x) => x.value === null);
-  $("#pick").innerHTML = `<h2>${bi([lab(P), P.label_en || P.label])}</h2><p>${gap ? T("값 하나가 논문에 없어 멈춰 있습니다. 넣으면 바로 풀립니다.", "One value is not in the papers. Enter it to solve the model.") : S.out && !["ok", "run"].includes(S.out.status) ? T("이 값으로는 풀리지 않습니다. 까닭은 아래에 있습니다.", "These values do not solve. The reason is below.") : T("그래프 기준값으로 풀었습니다. 바꿔 보고 싶은 값만 누르세요.", "Solved with graph defaults. Click only what you want to change.")}</p>
+  $("#pick").innerHTML = `<h2>${bi([lab(P), P.label_en || P.label])}</h2><p>${gap ? T("값 하나가 논문에 없어 멈춰 있습니다. 넣으면 바로 풀립니다.", "One value is not in the papers. Enter it to solve the model.") : S.out?.status === "web" ? T("웹에서는 바꾼 값을 풀지 않습니다.", "The web version does not solve changed values.") : S.out && !["ok", "run"].includes(S.out.status) ? T("이 값으로는 풀리지 않습니다. 까닭은 아래에 있습니다.", "These values do not solve. The reason is below.") : T("그래프 기준값으로 풀었습니다. 바꿔 보고 싶은 값만 누르세요.", "Solved with graph defaults. Click only what you want to change.")}</p>
     <div class="proof"><b>${T("근거 수준", "Evidence")}</b><div aria-hidden="true">${G_.map((k) => `<i class="${k}"></i>`).join("")}</div><ul>${order.filter((k) => G_.includes(k)).map((k) => `<li><i class="${k}"></i>${L[k]} ${G_.filter((q) => q === k).length}</li>`).join("")}</ul></div>`
     + (S.B.cases ? cases() : "") + S.B.slots.filter(first).sort((a, b) => (b.value === null) - (a.value === null) || D.first.indexOf(a.key) - D.first.indexOf(b.key)).map(card_).join("")
     + `<button type="button" id="more" class="wide" aria-expanded="${more}">${more ? T("나머지 접기", "Hide the rest") : T(`기준값을 쓴 나머지 ${rest.length}개`, `${rest.length} more at graph defaults`)}</button>` + (more ? rest.map(card_).join("") : "")
