@@ -1,5 +1,5 @@
 # How many values rest on a paper, on a calculation or table, on a chosen basis, or on nothing?
-# Both graphs, all values and not only the inputs that a user can change. The grade is not stored; it follows from the source (see DATA_DICTIONARY.md).
+# All values and not only the inputs that a user can change. The grade is not stored; it follows from the source (see DATA_DICTIONARY.md).
 PREFIX ev: <http://cepl.local/process-design/evidence#>
 SELECT ?graph ?grade (COUNT(?v) AS ?values) WHERE {
   ?v a ev:Parameter .

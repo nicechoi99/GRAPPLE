@@ -1,6 +1,6 @@
 # Third-party notices
 
-kg-process-builder uses or refers to the material below. None of it is part of this repository, and each item keeps its
+FlowsheetPilot uses or refers to the material below. None of it is part of this repository, and each item keeps its
 own license.
 
 | Item | Use | Where |

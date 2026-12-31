@@ -1,4 +1,4 @@
-# <img src="media/logo.svg" alt="kg-process-builder logo" width="48" align="top"> kg-process-builder
+# <img src="media/logo.svg" alt="FlowsheetPilot logo" width="48" align="top"> FlowsheetPilot
 
 **End-to-End Knowledge Graph for Process Design: Linking Materials, Processes and Evaluation**
 
@@ -8,11 +8,11 @@
 [![License](https://img.shields.io/badge/license-free%20for%20academic%20use-lightgrey)](LICENSE)
 [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25826715-blue)](https://doi.org/10.5281/zenodo.25826715)
 
-**kg-process-builder designs chemical processes from an ontology.** One knowledge graph holds what a process engineer
+**FlowsheetPilot designs chemical processes from an ontology.** One knowledge graph holds what a process engineer
 puts into a simulator: substances, reactions, units, streams, input values and the paper behind each value. Design
-rules read the graph, lay out the flowsheet, list the alternatives and write the simulation model. Agents work on the
-same graph with separate duties: a language model reads papers, rules assemble, a simulator solves, checks can stop
-the work, and a person approves. CO₂ conversion and waste plastic recycling are the first two fields it has been
+rules read the graph, lay out the flowsheet, list the alternatives and write the simulation model. The work is
+semi-automatic, and all agents share the one graph: a language model reads papers, rules assemble, a simulator solves,
+checks can stop the work, and a person approves. CO₂ conversion and waste plastic recycling are the first two fields it has been
 applied to, and the ontology is not tied to either. This release shows CO₂ conversion.
 
 <img src="media/fig_overview.png" width="100%" alt="Papers on the left feed one knowledge graph, rules turn the graph into a converged flowsheet, and the analyses read the same graph. A red line follows 315 °C from its paper, through the graph, to reactor R101">
@@ -21,8 +21,8 @@ applied to, and the ontology is not tied to either. This release shows CO₂ con
 [`process_graph_co2.ttl`](process_graph_co2.ttl), without class labels and plain numbers. The flowsheet is from the research
 version, which uses Aspen Plus. Feed compressors are left out.*
 
-See the [tour video](https://github.com/nicechoi99/kg-process-builder/releases/download/v0.1.0/kg-process-builder_tour.mp4)
-(MP4), recorded from the web app, or [open the web app](https://nicechoi99.github.io/kg-process-builder/) in
+See the [tour video](https://github.com/nicechoi99/FlowsheetPilot/releases/download/v0.1.1/FlowsheetPilot_tour.mp4)
+(1 min, MP4), recorded from the web app, or [open the web app](https://nicechoi99.github.io/FlowsheetPilot/) in
 your browser.
 
 > **Version 0.1** is the first build, a research preview. It contains the knowledge graph of 8 CO₂ routes, the web app
@@ -133,19 +133,35 @@ outlet, the rules span the possible flowsheets, and each option keeps the codes 
 
 ## Feature tour
 
-Short clips of the web app, recorded from version 0.1.
+Short clips of the web app, recorded from this release.
 
-**Products from CO₂**: one row per product. If one cannot be solved here, the table says why
+**One click**: pick a product. The flowsheet is drawn and solved with values from papers
 
-<img src="media/clip_products.webp" width="100%" alt="A table of products from CO2, where a product that cannot be solved says why">
+<img src="media/clip_one_click.webp" width="100%" alt="One click on methanol returns a drawn flowsheet with its recycle solved.">
+
+**Knowledge graph**: units, values, equations and papers are one graph, and every value opens into its paper
+
+<img src="media/clip_graph.webp" width="100%" alt="The knowledge graph of CO2 to methanol, where a value opens into the paper behind it.">
+
+**Evidence**: take the run of another paper, and the model is solved again with it
+
+<img src="media/clip_sources.webp" width="100%" alt="Swapping the run of one paper for another solves the model again. Methanol has 7 runs.">
+
+**Your own values**: type a temperature, and IDAES solves the flowsheet again on your computer
+
+<img src="media/clip_own_value.webp" width="100%" alt="Typing a reaction temperature solves the flowsheet again and changes the equilibrium limit.">
 
 **Recycle loops**: papers report one pass through the reactor. The model closes the loop around it
 
-<img src="media/clip_co2_recycle.webp" width="100%" alt="CO2 to methanol, where the recycle carries 21 times the product flow">
+<img src="media/clip_co2_recycle.webp" width="100%" alt="CO2 to methanol, where the recycle carries 21 times the product flow.">
 
 **Checks that stop**: a conversion beyond chemical equilibrium is refused, with the reason
 
-<img src="media/clip_refuse.webp" width="100%" alt="A CO2 conversion of 60 percent is refused because it is beyond chemical equilibrium">
+<img src="media/clip_refuse.webp" width="100%" alt="A CO2 conversion of 60 percent is refused because it is beyond chemical equilibrium.">
+
+**Products from CO₂**: one row per product. If one cannot be solved here, the table says why
+
+<img src="media/clip_products.webp" width="100%" alt="A table of 43 products from CO2 with reaction, typical conditions and maturity.">
 
 ## Integrated features
 
@@ -173,7 +189,7 @@ Short clips of the web app, recorded from version 0.1.
 | `simulate_co2.py` | The whole model and its input check |
 | `run.py` | Local server of the web app |
 | `docs/` | The web app and its data |
-| `guide/` | How to add a paper case, example queries |
+| `guide/` | Data dictionary, how values were read, how to add a paper case, example queries |
 | `tests/test_release.py` | Checks links, DOIs, balances and stored answers |
 
 ### Limits
@@ -206,10 +222,10 @@ python run.py
 **Solve your own values.** You need [conda](https://conda-forge.org/download/):
 
 ```
-git clone https://github.com/nicechoi99/kg-process-builder.git
-cd kg-process-builder
+git clone https://github.com/nicechoi99/FlowsheetPilot.git
+cd FlowsheetPilot
 conda env create -f environment.yml
-conda activate kg-process-builder
+conda activate FlowsheetPilot
 idaes get-extensions
 python run.py --check
 python run.py
@@ -232,13 +248,14 @@ The source is open to read, and its use is licensed (see [LICENSE](LICENSE)).
 
 ## Citation
 
-If you publish results obtained with kg-process-builder, please cite:
+If you publish results obtained with FlowsheetPilot, please cite:
 
 Jaehyeong Choi, *kg-process-builder: ontology-based process design from literature to simulation*, version 0.1.0,
 Zenodo, 2026. https://doi.org/10.5281/zenodo.25826716
 
 The DOI [10.5281/zenodo.25826715](https://doi.org/10.5281/zenodo.25826715) always leads to the latest version.
 The archived files are restricted, and this repository shows their CO₂ part.
+kg-process-builder is the working name under which version 0.1.0 was archived.
 
 Values taken from the graph should also cite the paper named next to them.
 

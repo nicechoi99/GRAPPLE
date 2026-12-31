@@ -22,7 +22,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: conda-incubator/setup-miniconda@v3
-        with: { environment-file: environment.yml, activate-environment: kg-process-builder, miniforge-version: latest }
+        with: { environment-file: environment.yml, activate-environment: FlowsheetPilot, miniforge-version: latest }
       - if: runner.os == 'Linux'
         run: sudo apt-get update -q && sudo apt-get install -y -q liblapack3 libblas3
       - run: idaes get-extensions ${{ matrix.distro }}

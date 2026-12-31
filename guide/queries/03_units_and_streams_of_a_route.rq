@@ -1,6 +1,6 @@
 # What are the units of a route and how are they connected, in order?
-# Both graphs; the VALUES lines name one route of each. An empty "from" enters the plant, an empty "to" leaves it.
-# The graph stores no order. This query takes it from the stream names: feed, then the main line (m1, m2 ... or s1, s2 ...), then all other streams by name.
+# The VALUES line names the route. An empty "from" enters the plant, an empty "to" leaves it.
+# The graph stores no order. This query takes it from the stream names: feed, then the main line (s1, s2 ...), then all other streams by name.
 PREFIX pd: <http://cepl.local/process-design#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>

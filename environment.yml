@@ -1,4 +1,4 @@
-name: kg-process-builder
+name: FlowsheetPilot
 channels: [conda-forge]
 dependencies:
   - python=3.12
