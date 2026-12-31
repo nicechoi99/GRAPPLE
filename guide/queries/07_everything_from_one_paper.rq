@@ -1,9 +1,9 @@
 # What did one paper contribute?
-# Both graphs; the VALUES line names one paper of each. Write a DOI as https://doi.org/ followed by the DOI in lower case.
+# The VALUES line names the paper. Write a DOI as https://doi.org/ followed by the DOI in lower case.
 PREFIX ev: <http://cepl.local/process-design/evidence#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 SELECT ?doi ?value ?label ?number ?unit ?note WHERE {
-  VALUES ?doi { <https://doi.org/10.1002/cite.70075> <https://doi.org/10.1038/s41467-020-20214-z> }
+  VALUES ?doi { <https://doi.org/10.1038/s41467-020-20214-z> }
   ?paper rdfs:seeAlso ?doi . FILTER(CONTAINS(STR(?paper), "/paper/"))
   ?v ev:derivedFrom+ ?paper . ?v a ev:Parameter ; ev:base ?number ; ev:unit ?unit ; rdfs:label ?label . FILTER(LANG(?label) = "en")
   OPTIONAL { ?v rdfs:comment ?note . FILTER(LANG(?note) = "en") }

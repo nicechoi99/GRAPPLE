@@ -1,10 +1,9 @@
 # From which values and papers does a model input come?
-# Both graphs; the VALUES lines name one input of each. "via" is empty when the input points to its source directly.
+# The VALUES line names the input. "via" is empty when the input points to its source directly.
 PREFIX ev: <http://cepl.local/process-design/evidence#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 SELECT ?input ?value ?via ?via_value ?source ?doi WHERE {
   VALUES ?i {
-    <http://cepl.local/process-design/data/modeling/PC-hydrothermal-monomer/yield>
     <http://cepl.local/process-design/data/modeling-co2/CO2-H2-methanol/T_C>
   }
   ?i ev:base ?value ; ev:derivedFrom* ?last .

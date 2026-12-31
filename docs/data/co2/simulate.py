@@ -6,6 +6,9 @@ H2 or CH4 -> K102 -----------------+-> M101 -> H101 -> R101 -> E201 + V201 -> va
                                        +---------- K201 <---------|----------------------+
                                                                   +-> condensate -> product (liquid), residue
 
+Unit names in the web app and the graph: K101 there is both feed compressors here (K101, K102), K102 is K201, E101 is H101, E102 is E201, F101 is V201,
+G101 or C101 is G301.
+
 Inputs (all required, a missing value stops the run and is never filled in):
   feed_co2_kg_h       CO2 make-up
   reactant            "H2" or "CH4" (reverse water gas shift and dry reforming differ only in this)
@@ -17,18 +20,18 @@ Inputs (all required, a missing value stops the run and is never filled in):
   purge_fraction      share of the gas left after product recovery
   product_recovery    share of the main product recovered from the gas and from the condensate
 Routes: methanol, ethanol, methane, CO, DME, light olefins, liquid hydrocarbons, aromatics (H2) and dry reforming (CH4). Formic acid is refused, see REFUSED.
-New in v3: C2H5OH and "aromatics" (one lumped species), nothing else. Ethanol is treated like methanol (recovered from the condensate, soluble in the water phase), aromatics like C5plus (recovered from the oil phase).
+Notes: C2H5OH and "aromatics" (one lumped species). Ethanol is treated like methanol (recovered from the condensate, soluble in the water phase), aromatics like C5plus (recovered from the oil phase).
 Properties: Peng-Robinson for gas and liquid, ideal-gas heat capacities in the NIST (Shomate) form, enthalpies from formation enthalpies.
 Before IDAES a short numpy calculation (the same equations, written independently) closes the recycle, finds which liquids exist and
 compares the request with chemical equilibrium. It also gives IDAES its starting point; the difference between the two is reported.
 
-By-product CO and CH4 in the recycle (since v2; v1 kept their selectivity, so they built up far beyond equilibrium):
+By-product CO and CH4 in the recycle (with their selectivity kept fixed they would build up far beyond equilibrium):
   Both are made by a reversible reaction of CO2 and H2. With Q/K at the reactor outlet, y1 in the single pass and y in the loop, the amount made for each
   CO2 entering is  single-pass amount * (1 - y) / (1 - y1): the rate falls with the driving force. By-product that comes back slows its own formation, and none
   can pass equilibrium. Where the single pass is already at or slightly beyond equilibrium (within TOL) y = y1 is held instead. Far beyond, the request is refused.
   All other products keep their single-pass amount for each CO2 entering. So conversion_co2 is the single-pass value, and the conversion in the loop is lower by the
   by-product that is no longer made (conversion_in_loop, selectivity_in_loop). HOLD_CONVERSION = True keeps the conversion instead and gives that part to the other products.
-  Against a published methanol rate law in the same loop (co2_byproduct_closure_v1.py, 18 conditions) CO/CO2 at the inlet is 1.1 times the rate law with this rule,
+  Against a published methanol rate law in the same loop (18 conditions, comparison not in this release) CO/CO2 at the inlet is 1.1 times the rate law with this rule,
   0.4 times with the conversion held, 0.1 times with Q/K held and 11 times with the selectivity held; the conversion is 0.75 times, or 1.6 times when held.
 
 Simplifications and the direction in which each moves the result:
@@ -44,7 +47,7 @@ Simplifications and the direction in which each moves the result:
   hydrocarbons and water immiscible  real mutual solubility is below 0.1 %
   pair constants only for CO2, H2O, CH3OH, others 0   ethanol leaves with the gas too easily (no sourced constant for ethanol with water or CO2); dissolved H2, CO, CH4 and the DME split between gas and liquid are the least certain numbers
   loop pressure drop 5 %             recycle power is proportional to it
-run:  python co2_simulate_v3.py < input.json      (a file downloaded from the page already holds its inputs: python file.py)
+run:  python simulate_co2.py < input.json      (a file downloaded from the page already holds its inputs: python file.py)
 """
 import json, math, sys, time
 

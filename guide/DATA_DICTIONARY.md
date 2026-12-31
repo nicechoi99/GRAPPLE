@@ -125,6 +125,6 @@ Queries 07 and 10 in `queries/` do this for any paper and any value.
 
 ## 7. Known problems
 
-1. **Whether a value is used is only partly visible.** `prov:wasInvalidatedBy` marks the cases that were refused, and `mdl:usableInModel` marks the cases that can enter the model. Other values carry no mark. The page data `docs/data/co2/*.json` hold a field `status` for every item (`used`, `not used`, `refused`, `computed`, `assumed`, `missing`).
+1. **Whether a value is used is only partly visible.** `prov:wasInvalidatedBy` marks the cases that were refused, and `mdl:usableInModel` marks the cases that can enter the model. Other values carry no mark. The page data `docs/data/co2/*.json` hold a field `status` for every item (`used`, `not used`, `refused`, `computed`, `assumed`, `basis`, `missing`).
 2. **The parts of a refused case carry no mark.** Nine cases are refused, and their 43 temperatures, pressures and other values look like any other value. Look at the case first.
 3. **Ranges are not in the Turtle file.** The page data hold `low` and `high` for the inputs.

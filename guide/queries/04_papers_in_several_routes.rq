@@ -1,5 +1,5 @@
 # Which papers serve more than one route?
-# Both graphs. A paper counts for a route when a value of that route was read from it, also when the value was refused.
+# A paper counts for a route when a value of that route was read from it, also when the value was refused.
 PREFIX ev: <http://cepl.local/process-design/evidence#>
 SELECT ?paper (COUNT(DISTINCT ?route) AS ?routes) (GROUP_CONCAT(DISTINCT ?route; separator=", ") AS ?names) WHERE {
   ?value ev:derivedFrom ?source . ?source a ev:Literature .

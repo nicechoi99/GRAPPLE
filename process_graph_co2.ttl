@@ -15,7 +15,7 @@
 <http://cepl.local/process-design/data/modeling-co2/src/basis> rdfs:comment "모든 경로를 같은 자리에서 견주려고 고른 값이다"@ko, "Chosen so that all routes are compared on the same footing"@en .
 <http://cepl.local/process-design/data/modeling-co2/src/properties> rdfs:label "물성 자료 (NIST WebBook, NASA 다항식)"@ko, "Property data (NIST WebBook, NASA polynomials)"@en .
 <http://cepl.local/process-design/data/modeling-co2/src/properties> a ev:Literature .
-<http://cepl.local/process-design/data/modeling-co2/src/properties> rdfs:comment "co2_simulate_v3.py 의 SOURCE 에 물질별로 적혀 있다"@ko, "Listed by species in SOURCE of co2_simulate_v3.py"@en .
+<http://cepl.local/process-design/data/modeling-co2/src/properties> rdfs:comment "simulate_co2.py 의 SOURCE 에 물질별로 적혀 있다"@ko, "Listed by species in SOURCE of simulate_co2.py"@en .
 <http://cepl.local/process-design/data/modeling-co2/common/feed_co2> rdfs:label "CO₂ 투입량"@ko, "CO₂ feed"@en .
 <http://cepl.local/process-design/data/modeling-co2/common/feed_co2> ev:base 10000.0 ; ev:unit "kg/h" .
 <http://cepl.local/process-design/data/modeling-co2/common/feed_co2> a ev:Parameter .

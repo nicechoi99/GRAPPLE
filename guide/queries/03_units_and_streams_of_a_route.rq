@@ -6,7 +6,6 @@ PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
 SELECT ?name ?from ?stream ?to WHERE {
   VALUES ?route {
-    <http://cepl.local/process-design/data/modeling/PET-glycolysis-monomer/P>
     <http://cepl.local/process-design/data/modeling-co2/CO2-H2-methanol/P>
   }
   ?route rdfs:label ?name . FILTER(LANG(?name) = "en")
@@ -15,6 +14,6 @@ SELECT ?name ?from ?stream ?to WHERE {
   OPTIONAL { ?a pd:outputStream ?s ; rdfs:label ?from . FILTER(LANG(?from) = "en") }
   OPTIONAL { ?b pd:inputStream ?s ; rdfs:label ?to . FILTER(LANG(?to) = "en") }
   BIND(REPLACE(STR(?s), "^.*/", "") AS ?id)
-  BIND(IF(?id = "feed", 0, IF(REGEX(?id, "^[ms][0-9]+$"), xsd:integer(SUBSTR(?id, 2)), 1000)) AS ?place)
+  BIND(IF(?id = "feed", 0, IF(REGEX(?id, "^s[0-9]+$"), xsd:integer(SUBSTR(?id, 2)), 1000)) AS ?place)
 }
 ORDER BY ?name ?place ?id

@@ -1,13 +1,12 @@
 # How many values rest on a paper, on a calculation or table, on a chosen basis, or on nothing?
 # All values and not only the inputs that a user can change. The grade is not stored; it follows from the source (see DATA_DICTIONARY.md).
 PREFIX ev: <http://cepl.local/process-design/evidence#>
-SELECT ?graph ?grade (COUNT(?v) AS ?values) WHERE {
+SELECT ?grade (COUNT(?v) AS ?values) WHERE {
   ?v a ev:Parameter .
-  BIND(IF(CONTAINS(STR(?v), "/modeling-co2/"), "CO2", "plastic") AS ?graph)
   BIND(IF(EXISTS { ?v ev:derivedFrom ?a . FILTER(STRENDS(STR(?a), "/src/assumed")) }, "assumed without a source",
        IF(EXISTS { ?v ev:derivedFrom ?b . FILTER(STRENDS(STR(?b), "/src/basis")) }, "chosen basis",
        IF(EXISTS { ?v ev:derivedFrom+ ?p . FILTER(CONTAINS(STR(?p), "/paper/")) }, "paper",
        IF(EXISTS { ?v ev:base ?n }, "calculated or tabulated", "missing")))) AS ?grade)
 }
-GROUP BY ?graph ?grade
-ORDER BY ?graph DESC(?values)
+GROUP BY ?grade
+ORDER BY DESC(?values)

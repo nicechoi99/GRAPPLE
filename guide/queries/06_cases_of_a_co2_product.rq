@@ -1,5 +1,5 @@
 # Which paper cases does the graph hold for one CO2 product, with their operating conditions?
-# CO2 graph only. Change the address in the VALUES line. An empty cell means that the graph holds no number for it.
+# Change the address in the VALUES line. An empty cell means that the graph holds no number for it.
 # "usable" is true for a case that has every input the model needs and does not exceed equilibrium. Conversion is a fraction per pass.
 PREFIX ev: <http://cepl.local/process-design/evidence#>
 PREFIX mdl: <http://cepl.local/process-design/modeling#>

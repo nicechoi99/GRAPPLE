@@ -1,6 +1,6 @@
 # <img src="media/logo.svg" alt="FlowsheetPilot logo" width="48" align="top"> FlowsheetPilot
 
-**End-to-End Knowledge Graph for Process Design: Linking Materials, Processes and Evaluation**
+### End-to-End Knowledge Graph for Process Design: Linking Materials, Processes and Evaluation
 
 [![Python](https://img.shields.io/badge/python-3.12-blue)](environment.yml)
 [![Solver](https://img.shields.io/badge/solver-IDAES%202.13-0d7d78)](https://idaes-pse.readthedocs.io/)
@@ -18,7 +18,7 @@ applied to, and the ontology is not tied to either. This release shows CO₂ con
 <img src="media/fig_overview.png" width="100%" alt="Papers on the left feed one knowledge graph, rules turn the graph into a converged flowsheet, and the analyses read the same graph. A red line follows 315 °C from its paper, through the graph, to reactor R101">
 
 *Methanol from CO₂. Panel b is drawn from the data: it is the methanol part of
-[`process_graph_co2.ttl`](process_graph_co2.ttl), without class labels and plain numbers. The flowsheet is from the research
+[`process_graph_co2.ttl`](process_graph_co2.ttl), without class labels and plain numbers. Of its 314 relations, 87 lead to the DOI of a paper. The flowsheet is from the research
 version, which uses Aspen Plus. Feed compressors are left out.*
 
 See the [tour video](https://github.com/nicechoi99/FlowsheetPilot/releases/download/v0.1.1/FlowsheetPilot_tour.mp4)
@@ -83,16 +83,17 @@ result back to the paper
 
 <details><summary>The steps and their relations as a table</summary>
 
-| Step in Aspen Plus | Question the step answers | Relations in the graph | Done by |
+| Step | Question it answers | Relations in the graph | Done by |
 |---|---|---|---|
-| 1. Components | Which substances take part? | `hasReaction`, `hasTerm`, `termComponent` | Rules |
-| 2. Property method | How do pairs of substances interact? | `hasParameter`, `componentI`, `componentJ` | Rules, solver for fitted constants |
-| 3. Blocks | Which unit does which duty, at what conditions? | `setsVariable`, `ofBlock`, `derivedFrom` | Rules, with values a language model read |
-| 4. Reactions | What happens in the reactor? | `usedIn`, `hasReaction` | Rules |
-| 5. Streams | What leaves one unit and enters the next? | `outputStream`, `inputStream` | Rules |
-| 6. Convergence | Which stream is torn to close the recycle? | `tears`, `inModel` | Rules, Aspen Plus |
-| 7. Results | Did it converge, and does it look right? | `about` | Aspen Plus, checks |
-| 8. Superstructure | Which other flowsheets are possible? | `hasDecision`, `hasAlternative`, `excludes`, `selects` | Rules, optimizer |
+| 1. Choose components | Which substances take part? | `hasReaction`, `hasTerm`, `termComponent` | Rules |
+| 2. Set method and pairs | How do pairs of substances interact? | `hasParameter`, `componentI`, `componentJ` | Rules, solver for fitted constants |
+| 3. Place blocks | Which unit does which duty? | `hasBlock`, `type` | Rules |
+| 4. Connect streams | What leaves one unit and enters the next? | `outputStream`, `inputStream` | Rules |
+| 5. Conditions, reactions | At what conditions, with which reactions? | `setsVariable`, `ofBlock`, `derivedFrom`, `usedIn` | Rules, with values a language model read |
+| 6. Tear and converge | Which stream is torn to close the recycle? | `tears`, `inputStream`, `inModel` | Rules, Aspen Plus |
+| 7. Run a sensitivity | How far may a value move? | `low`, `high` | Calculator |
+| 8. Cost and emissions | What does the product cost and emit? | `forStream` | Calculator |
+| 9. Optimize | Which choices may change? | `hasDecision`, `ofParameter` | Calculator |
 
 </details>
 
@@ -114,6 +115,7 @@ writes) and what is decided (7 checks that stop, warn or ask). It is written in 
 | Rules | Read relations and write the next ones. The same graph always gives the same model | Fill in a value that is not in the graph |
 | Simulator (Aspen Plus or IDAES) | Solve balances and phase equilibrium, close the recycle | Judge whether the connections make sense |
 | Language model | Read values from papers, propose evidence for gaps | Take part in assembly or convergence, approve its own proposal |
+| Chat agent | Ask the graph through four tools: find a design rule, check a value, find evidence, find a model | Change the graph |
 | Person | Correct the flowsheet, accept or refuse a proposal with a reason (none recorded yet) | |
 
 **Superstructure from rules.** A design rule says when a unit is needed, allowed or ruled out. Applied to the reactor
@@ -155,7 +157,7 @@ Short clips of the web app, recorded from this release.
 
 <img src="media/clip_co2_recycle.webp" width="100%" alt="CO2 to methanol, where the recycle carries 21 times the product flow.">
 
-**Checks that stop**: a conversion beyond chemical equilibrium is refused, with the reason
+**Checks that stop**: a conversion far beyond chemical equilibrium is refused, with the reason
 
 <img src="media/clip_refuse.webp" width="100%" alt="A CO2 conversion of 60 percent is refused because it is beyond chemical equilibrium.">
 
@@ -171,13 +173,14 @@ Short clips of the web app, recorded from this release.
 | **Evidence for every value** | Each input is marked as literature, calculation, choice or assumption, with the DOI | Included |
 | **Flowsheet from the graph** | The process flow diagram is drawn from the connections in the graph | Included |
 | **Equation-based simulation** | An IDAES and Pyomo model with closed recycle and the Peng-Robinson equation of state | Included |
-| **Input checks** | CO₂ conversions beyond chemical equilibrium are refused | Included |
+| **Input checks** | CO₂ conversions clearly beyond chemical equilibrium are refused. The tolerance is stated in the model file | Included |
 | **Product map** | 43 products from CO₂ with reaction, typical conditions and maturity | Included |
 | **Export** | The graph as RDF, the model as a Python file that runs on its own | Included |
 | **Plastic recycling routes** | 27 routes for 10 polymers. They work in the research version | Later release |
 | **Ontology** | The full OWL modules with the action and decision layers. The graph in 0.1 uses part of the vocabulary | Later release |
 | **Aspen Plus assembly** | Rules write the input file from the graph, run it and read the result back | Later release |
 | **Superstructure generator** | Design rules span the alternative flowsheets | Later release |
+| **Chat tools** | Four tools let a chat agent question the graph | Later release |
 | **Evidence agent and approval** | A language model proposes sources for gaps, a person accepts or refuses | Later release |
 | **Cost and greenhouse gas** | Minimum selling price and climate impact of the solved flowsheet. Works in the research version, left out here while the terms of use of the price and emission data are checked | Later release |
 
@@ -216,6 +219,8 @@ Short clips of the web app, recorded from this release.
 **Look only.** Any Python 3.10 or newer shows the graph and the stored answers:
 
 ```
+git clone https://github.com/nicechoi99/FlowsheetPilot.git
+cd FlowsheetPilot
 python run.py
 ```
 
