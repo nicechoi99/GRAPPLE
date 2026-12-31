@@ -6,7 +6,7 @@ const gas = (c) => { const g = GAS[c] || c; return Array.isArray(g) ? T(...g) : 
 const pct = (x) => +(x * 100).toFixed(1) + " %";
 const D = {
   value: "co2", data: "data/co2/", api: "api/solve/co2", apps: [], lab: false, basis: "feed_co2_kg_h", scale: 80, first: ["feed_co2_kg_h", "T_C", "P_bar", "conversion_co2", "selectivity"],
-  title: () => T("FlowsheetPilot: CO₂ 전환", "FlowsheetPilot: CO₂ conversion"),
+  title: () => T("GRAPPLE: CO₂ 전환", "GRAPPLE: CO₂ conversion"),
   start: () => [T("CO₂ 로 만들 제품을 고르세요", "Choose what to make from CO₂"), T("고르면 끝입니다. 논문 사례 하나의 반응 조건으로 재순환을 닫은 공정을 풀어 보여 줍니다. 방법부터 골라도 됩니다.", "That is all you need to do. The process with its recycle closed is solved at the conditions of one paper. You can also start from the method.")],
   FACET: ["reactant", "process", "product"],
   facetName: (f) => ({ reactant: T("CO₂ 와 반응할 원료", "Reactant with CO₂"), process: T("전환 방법", "Method"), product: T("제품", "Product") })[f],

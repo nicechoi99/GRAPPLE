@@ -1,4 +1,4 @@
-# <img src="media/logo.svg" alt="FlowsheetPilot logo" width="48" align="top"> FlowsheetPilot
+# <img src="media/logo.svg" alt="GRAPPLE logo" width="48" align="top"> GRAPPLE
 
 ### End-to-End Knowledge Graph for Process Design: Linking Materials, Processes and Evaluation
 
@@ -8,12 +8,13 @@
 [![License](https://img.shields.io/badge/license-free%20for%20academic%20use-lightgrey)](LICENSE)
 [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25826715-blue)](https://doi.org/10.5281/zenodo.25826715)
 
-**FlowsheetPilot designs chemical processes from an ontology.** One knowledge graph holds what a process engineer
+**GRAPPLE designs chemical processes from an ontology.** One knowledge graph holds what a process engineer
 puts into a simulator: substances, reactions, units, streams, input values and the paper behind each value. Design
 rules read the graph, lay out the flowsheet, list the alternatives and write the simulation model. The work is
 semi-automatic, and all agents share the one graph: a language model reads papers, rules assemble, a simulator solves,
 checks can stop the work, and a person approves. CO₂ conversion and waste plastic recycling are the first two fields it has been
 applied to, and the ontology is not tied to either. This release shows CO₂ conversion.
+The name comes from **GRAP**h for **P**rocess design, **L**inking materials, processes and **E**valuation.
 
 <img src="media/fig_overview.png" width="100%" alt="Papers on the left feed one knowledge graph, rules turn the graph into a converged flowsheet, and the analyses read the same graph. A red line follows 315 °C from its paper, through the graph, to reactor R101">
 
@@ -21,8 +22,8 @@ applied to, and the ontology is not tied to either. This release shows CO₂ con
 [`process_graph_co2.ttl`](process_graph_co2.ttl), without class labels and plain numbers. Of its 314 relations, 87 lead to the DOI of a paper. The flowsheet is from the research
 version, which uses Aspen Plus. Feed compressors are left out.*
 
-See the [tour video](https://github.com/nicechoi99/FlowsheetPilot/releases/download/v0.1.1/FlowsheetPilot_tour.mp4)
-(1 min, MP4), recorded from the web app, or [open the web app](https://nicechoi99.github.io/FlowsheetPilot/) in
+See the [tour video](https://github.com/nicechoi99/GRAPPLE/releases/download/v0.1.1/GRAPPLE_tour.mp4)
+(1 min, MP4), recorded from the web app, or [open the web app](https://nicechoi99.github.io/GRAPPLE/) in
 your browser.
 
 > **Version 0.1** is the first build, a research preview. It contains the knowledge graph of 8 CO₂ routes, the web app
@@ -219,18 +220,18 @@ Short clips of the web app, recorded from this release.
 **Look only.** Any Python 3.10 or newer shows the graph and the stored answers:
 
 ```
-git clone https://github.com/nicechoi99/FlowsheetPilot.git
-cd FlowsheetPilot
+git clone https://github.com/nicechoi99/GRAPPLE.git
+cd GRAPPLE
 python run.py
 ```
 
 **Solve your own values.** You need [conda](https://conda-forge.org/download/):
 
 ```
-git clone https://github.com/nicechoi99/FlowsheetPilot.git
-cd FlowsheetPilot
+git clone https://github.com/nicechoi99/GRAPPLE.git
+cd GRAPPLE
 conda env create -f environment.yml
-conda activate FlowsheetPilot
+conda activate GRAPPLE
 idaes get-extensions
 python run.py --check
 python run.py
@@ -253,7 +254,7 @@ The source is open to read, and its use is licensed (see [LICENSE](LICENSE)).
 
 ## Citation
 
-If you publish results obtained with FlowsheetPilot, please cite:
+If you publish results obtained with GRAPPLE, please cite:
 
 Jaehyeong Choi, *kg-process-builder: ontology-based process design from literature to simulation*, version 0.1.0,
 Zenodo, 2026. https://doi.org/10.5281/zenodo.25826716

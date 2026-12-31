@@ -1,6 +1,6 @@
 # Third-party notices
 
-FlowsheetPilot uses or refers to the material below. None of it is part of this repository, and each item keeps its
+GRAPPLE uses or refers to the material below. None of it is part of this repository, and each item keeps its
 own license.
 
 | Item | Use | Where |

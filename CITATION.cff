@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "If you publish results obtained with FlowsheetPilot, please cite it as below."
+message: "If you publish results obtained with GRAPPLE, please cite it as below."
 title: "kg-process-builder: ontology-based process design from literature to simulation"
 type: software
 authors:
@@ -12,9 +12,9 @@ identifiers:
   - type: doi
     value: 10.5281/zenodo.25826715
     description: All versions
-url: "https://github.com/nicechoi99/FlowsheetPilot"
-repository-code: "https://github.com/nicechoi99/FlowsheetPilot"
-license-url: "https://github.com/nicechoi99/FlowsheetPilot/blob/main/LICENSE"
+url: "https://github.com/nicechoi99/GRAPPLE"
+repository-code: "https://github.com/nicechoi99/GRAPPLE"
+license-url: "https://github.com/nicechoi99/GRAPPLE/blob/main/LICENSE"
 keywords:
   - ontology
   - knowledge graph

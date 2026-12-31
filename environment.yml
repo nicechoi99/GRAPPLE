@@ -1,4 +1,4 @@
-name: FlowsheetPilot
+name: GRAPPLE
 channels: [conda-forge]
 dependencies:
   - python=3.12
