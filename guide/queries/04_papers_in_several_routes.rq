@@ -1,0 +1,12 @@
+# Which papers serve more than one route?
+# Both graphs. A paper counts for a route when a value of that route was read from it, also when the value was refused.
+PREFIX ev: <http://cepl.local/process-design/evidence#>
+SELECT ?paper (COUNT(DISTINCT ?route) AS ?routes) (GROUP_CONCAT(DISTINCT ?route; separator=", ") AS ?names) WHERE {
+  ?value ev:derivedFrom ?source . ?source a ev:Literature .
+  FILTER(CONTAINS(STR(?source), "/paper/"))
+  BIND(REPLACE(REPLACE(STR(?value), "^.*/data/modeling(-co2)?/", ""), "/.*$", "") AS ?route)
+  BIND(REPLACE(STR(?source), "^.*/paper/", "") AS ?paper)
+}
+GROUP BY ?paper
+HAVING (COUNT(DISTINCT ?route) > 1)
+ORDER BY DESC(?routes) ?paper

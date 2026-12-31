@@ -1,0 +1,29 @@
+name: test
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  files:                                  # standard library and rdflib only
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install rdflib
+      - run: python tests/test_release.py
+  install:                                # a clean computer follows the README
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-latest, macos-latest]
+        include: [{ os: ubuntu-latest, distro: --distro ubuntu2204 }]      # IDAES 2.13 has no solver build named after Ubuntu 26.04
+    runs-on: ${{ matrix.os }}
+    defaults: { run: { shell: "bash -el {0}" } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: conda-incubator/setup-miniconda@v3
+        with: { environment-file: environment.yml, activate-environment: kg-process-builder, miniforge-version: latest }
+      - if: runner.os == 'Linux'
+        run: sudo apt-get update -q && sudo apt-get install -y -q liblapack3 libblas3
+      - run: idaes get-extensions ${{ matrix.distro }}
+      - run: python run.py --check

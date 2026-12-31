@@ -1,0 +1,18 @@
+# Which paper cases does the graph hold for one CO2 product, with their operating conditions?
+# CO2 graph only. Change the address in the VALUES line. An empty cell means that the graph holds no number for it.
+# "usable" is true for a case that has every input the model needs and does not exceed equilibrium. Conversion is a fraction per pass.
+PREFIX ev: <http://cepl.local/process-design/evidence#>
+PREFIX mdl: <http://cepl.local/process-design/modeling#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT DISTINCT ?case ?usable ?T_C ?P_bar ?ratio ?conversion ?equilibrium ?note ?doi WHERE {
+  VALUES ?route { <http://cepl.local/process-design/data/modeling-co2/CO2-H2-methanol/P> }
+  ?route ev:derivedFrom ?c . FILTER(CONTAINS(STR(?c), "/case/"))
+  ?c rdfs:label ?case ; rdfs:comment ?note ; rdfs:seeAlso ?doi . FILTER(LANG(?case) = "en" && LANG(?note) = "en")
+  OPTIONAL { ?c mdl:usableInModel ?usable }
+  OPTIONAL { ?t ev:derivedFrom ?c ; ev:base ?T_C . FILTER(STRENDS(STR(?t), "/T_C")) }
+  OPTIONAL { ?p ev:derivedFrom ?c ; ev:base ?P_bar . FILTER(STRENDS(STR(?p), "/P_bar")) }
+  OPTIONAL { ?r ev:derivedFrom ?c ; ev:base ?ratio . FILTER(STRENDS(STR(?r), "/ratio_reactant_co2")) }
+  OPTIONAL { ?x ev:derivedFrom ?c ; ev:base ?conversion . FILTER(STRENDS(STR(?x), "/conversion_co2")) }
+  OPTIONAL { ?e ev:dependsOn/ev:derivedFrom ?c ; ev:base ?equilibrium . FILTER(STRENDS(STR(?e), "/x-eq")) }
+}
+ORDER BY ?case

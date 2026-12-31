@@ -1,0 +1,15 @@
+# Which values have no source, or no number at all?
+# Both graphs. "routes" counts the routes with an equation that uses the value; 0 means that no equation in the graph names it.
+PREFIX ev: <http://cepl.local/process-design/evidence#>
+PREFIX mat: <http://cepl.local/process-design/material#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT ?why ?input ?label ?value ?unit (COUNT(DISTINCT ?route) AS ?routes) WHERE {
+  { ?input ev:derivedFrom ?source . ?source a ev:Assumption . FILTER(STRENDS(STR(?source), "/src/assumed")) BIND("no source" AS ?why) }
+  UNION
+  { ?input a ev:Parameter . FILTER NOT EXISTS { ?input ev:base ?any } BIND("no number" AS ?why) }
+  ?input rdfs:label ?label . FILTER(LANG(?label) = "en")
+  OPTIONAL { ?input ev:base ?value ; ev:unit ?unit }
+  OPTIONAL { ?equation mat:lawParameter ?input . BIND(REPLACE(STR(?equation), "/eq/.*$", "") AS ?route) }
+}
+GROUP BY ?why ?input ?label ?value ?unit
+ORDER BY ?why DESC(?routes) ?input

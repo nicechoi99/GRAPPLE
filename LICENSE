@@ -1,0 +1,51 @@
+KG-PROCESS-BUILDER ACADEMIC AND NON-COMMERCIAL LICENSE
+
+Copyright (c) 2026 Jaehyeong Choi. All rights reserved.
+
+This license covers the source code, the knowledge graphs, the data, the documentation and the media in this
+repository (together the "Work"). By using the Work you accept this license. If you do not accept it, do not use
+the Work.
+
+1. Ownership
+   The Work is licensed, not sold. Jaehyeong Choi (the "Author") keeps all rights that are not granted here.
+   Numerical values taken from publications remain facts reported by those publications. The Author claims no
+   ownership of them, only of their selection, arrangement and links in the graph.
+
+2. What you may do
+   Free of charge, for academic research, teaching and personal non-commercial use, you may:
+   (a) download, run and study the Work;
+   (b) change it for your own use; and
+   (c) publish the results you obtain with it (see section 5).
+
+3. Commercial use
+   Use by or for a company, in paid services or consulting, for the design or operation of a commercial plant, or
+   as part of a product or service needs a separate written license from the Author.
+
+4. What you may not do without written permission
+   (a) redistribute the Work or a changed version of it, except to members of your own research group or class
+       for the uses in section 2, or through the fork function of the site that hosts this repository;
+   (b) sell, rent or sublicense it, or offer it to others as a hosted service;
+   (c) remove or change copyright, license or source notices, including the DOI attached to a value.
+
+5. Citation
+   Work that uses results, data or figures from this repository should cite it as given in CITATION.cff. Values
+   taken from the graph should also cite the publication named next to them.
+
+6. Third-party material
+   Software, solvers and data of others keep their own licenses. See THIRD_PARTY_NOTICES.md. This license grants
+   no right to them.
+
+7. No warranty
+   THE WORK IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED. The values were read from
+   publications by a language model and have not been checked by a person. Results are estimates. You are
+   responsible for checking them before you rely on them for a design, investment, safety or regulatory decision.
+
+8. Liability
+   TO THE EXTENT THE LAW ALLOWS, THE AUTHOR IS NOT LIABLE FOR ANY DAMAGE THAT ARISES FROM THE WORK OR ITS USE.
+
+9. End of the license
+   The license ends if you break its terms. You must then stop using the Work and delete your copies. Later
+   versions of the Work may come with other terms.
+
+10. Contact
+   Commercial licenses and questions: https://github.com/nicechoi99

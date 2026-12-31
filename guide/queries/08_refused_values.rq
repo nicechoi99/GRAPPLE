@@ -1,0 +1,11 @@
+# Which values were refused, and why?
+# Both graphs. The value and the reason stay in the graph so that nobody adds the value again by mistake.
+PREFIX ev: <http://cepl.local/process-design/evidence#>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT ?why (COUNT(DISTINCT ?value) AS ?values) (COUNT(DISTINCT ?source) AS ?papers) WHERE {
+  ?value prov:wasInvalidatedBy ?decision ; ev:derivedFrom ?source ; rdfs:comment ?why .
+  FILTER(LANG(?why) = "en")
+}
+GROUP BY ?why
+ORDER BY DESC(?values) ?why

@@ -1,0 +1,8 @@
+name: kg-process-builder
+channels: [conda-forge]
+dependencies:
+  - python=3.12
+  - pip
+  - pip:
+      - idaes-pse==2.13.0
+      - pyomo==6.11.0

@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you publish results obtained with kg-process-builder, please cite it as below."
+title: "kg-process-builder: ontology-based process design from literature to simulation"
+type: software
+authors:
+  - given-names: Jaehyeong
+    family-names: Choi
+version: "0.1.0"
+date-released: 2026-12-31
+doi: 10.5281/zenodo.25826716
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.25826715
+    description: All versions
+url: "https://github.com/nicechoi99/kg-process-builder"
+repository-code: "https://github.com/nicechoi99/kg-process-builder"
+license-url: "https://github.com/nicechoi99/kg-process-builder/blob/main/LICENSE"
+keywords:
+  - ontology
+  - knowledge graph
+  - process design
+  - superstructure
+  - process simulation
