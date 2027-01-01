@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you publish results obtained with GRAPPLE, please cite it as below."
-title: "kg-process-builder: ontology-based process design from literature to simulation"
+title: "GRAPPLE: End-to-End Knowledge Graph for Process Design: Linking Materials, Processes and Evaluation"
 type: software
 authors:
   - given-names: Jaehyeong

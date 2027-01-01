@@ -256,12 +256,12 @@ The source is open to read, and its use is licensed (see [LICENSE](LICENSE)).
 
 If you publish results obtained with GRAPPLE, please cite:
 
-Jaehyeong Choi, *kg-process-builder: ontology-based process design from literature to simulation*, version 0.1.0,
+Jaehyeong Choi, *GRAPPLE: End-to-End Knowledge Graph for Process Design: Linking Materials, Processes and Evaluation*, version 0.1.0,
 Zenodo, 2026. https://doi.org/10.5281/zenodo.25826716
 
 The DOI [10.5281/zenodo.25826715](https://doi.org/10.5281/zenodo.25826715) always leads to the latest version.
 The archived files are restricted, and this repository shows their CO₂ part.
-kg-process-builder is the working name under which version 0.1.0 was archived.
+Version 0.1.0 was first posted as kg-process-builder, and the archived file keeps that name.
 
 Values taken from the graph should also cite the paper named next to them.
 
